@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabuada Divertida!</title>
+    <style>
+        body {
+            background-color: #998aee;
+            font-family: Comic Sans MS, cursive, sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #f5f5f5;
+            font-size: 40px;
+        }
+
+        input[type="number"] {
+            padding: 15px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: 2px solid #4e2312;
+            width: 200px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            margin-top: 10px;
+            background-color: #3c5f3c;
+            color: rgb(253, 253, 253);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #1bc71b;
+        }
+
+        #resultado {
+            margin-top: 30px;
+            background-color: #FFF8DC;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            display: inline-block;
+            text-align: left;
+        }
+
+        .tabuada-linha {
+            font-size: 24px;
+            margin: 5px 0;
+            color: #000000;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 14px;
+            color: #9b1212;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tabuada Divertida! </h1>
+    
+    <p>Digite um número e veja a mágica da multiplicação!</p>
+    <input type="number" id="numero" min="1" max="100" placeholder="Ex: 2">
+    <br>
+    <button onclick="mostrarTabuada()">Ver Tabuada</button>
+
+    <div id="resultado"></div>
+
+    <footer>
+       
+    </footer>
+
+    <script>
+        function mostrarTabuada() {
+            const numero = parseInt(document.getElementById("numero").value);
+            const resultadoDiv = document.getElementById("resultado");
+
+            if (isNaN(numero)) {
+                resultadoDiv.innerHTML = "<p style='color:red;'>Por favor, digite um número!</p>";
+                return;
+            }
+
+            let resultadoHTML = `<h2>Tabuada do ${numero} </h2>`;
+            for (let i = 1; i <= 10; i++) {
+                resultadoHTML += `<div class="tabuada-linha">${numero} x ${i} = ${numero * i}</div>`;
+            }
+
+            resultadoDiv.innerHTML = resultadoHTML;
+        }
+    </script>
+
+</body>
+</html>
